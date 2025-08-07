@@ -1,0 +1,99 @@
+﻿@model ItemDb_AJAX_MD.Models.ViewModels.CustomerVM
+@{
+    ViewBag.Title = "Edit";
+}
+
+<div class="row">
+    <div class="col-12">
+        @using (Ajax.BeginForm(new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "msg", OnComplete = "clearAll" }))
+        {
+            <div class="row">
+                <div class="col-6">
+                    <h3>Add New Customer</h3>
+                    @Html.HiddenFor(x => x.CustomerId)
+                    @Html.HiddenFor(x => x.Picture)
+                    <div class="row mb-1">
+                        @Html.LabelFor(x => x.CustomerName, htmlAttributes: new { @class = "col-form-label col-3" })
+                        <div class="col-6">
+                            @Html.TextBoxFor(x => x.CustomerName, new { @class = "form-control form-control-sm" })
+                        </div>
+                        <div class="col-3">
+                            @Html.ValidationMessageFor(x => x.CustomerName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        @Html.LabelFor(x => x.BirthDate, htmlAttributes: new { @class = "col-form-label col-3" })
+                        <div class="col-6">
+                            @Html.EditorFor(x => x.BirthDate, new { htmlAttributes = new { @class = "form-control form-control-sm", type = "date" } })
+                        </div>
+                        <div class="col-3">
+                            @Html.ValidationMessageFor(x => x.BirthDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        @Html.LabelFor(x => x.Age, htmlAttributes: new { @class = "col-form-label col-3" })
+                        <div class="col-6">
+                            @Html.TextBoxFor(x => x.Age, new { @class = "form-control form-control-sm" })
+                        </div>
+                        <div class="col-3">
+                            @Html.ValidationMessageFor(x => x.Age, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        @Html.LabelFor(x => x.PictureFile, htmlAttributes: new { @class = "col-form-label col-3" })
+                        <div class="col-6">
+                            @Html.TextBoxFor(x => x.PictureFile, new { @class = "form-control form-control-sm mb-2", type = "file" })
+                            <img src="@Model.Picture" width="32" style="border-radius:6px;" />
+                        </div>
+                        <div class="col-3">
+                            @Html.ValidationMessageFor(x => x.PictureFile, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        @Html.LabelFor(x => x.MaritalStatus, htmlAttributes: new { @class = "col-form-label col-3" })
+                        <div class="col-6">
+                            @Html.CheckBoxFor(x => x.MaritalStatus)
+                        </div>
+                        <div class="col-3">
+                            @Html.ValidationMessageFor(x => x.MaritalStatus, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <h2 class="display-5">Item List</h2>
+                    <div class="d-flex justify-content-end">
+                        <a href="#" id="btnPlus" class="btn btn-outline-primary btn-sm mb-1">Add</a>
+                    </div>
+                    <div id="itemContainer">
+                        @foreach (var item in Model.ItemList)
+                        {
+                            @Html.Action("AddNewItem", "Customers", new { id = item })
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end">
+                <input type="submit" value="Update" class="btn btn-primary btn-sm" />
+            </div>
+            <div class="row">
+                <div id="msg"></div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="d-flex justify-content-start">
+    <a href="@Url.Action("Index","Customers")">Back to List</a>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+
+    <script>
+        $("#form0").attr("enctype", "multipart/form-data");
+        function clearAll() {
+            $("#form0").trigger("reset");
+        }
+    </script>
+}
+

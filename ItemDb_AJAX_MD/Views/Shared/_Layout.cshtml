@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+
+    <style>
+        body {
+            font-family: Castellar;
+            font-size: .90em
+        }
+    </style>
+    @RenderSection("style", required: false)
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-collapse bg-warning-subtle">
+        <div class="container-fluid">
+            @Html.ActionLink("Aroma Cafe", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    <li>@Html.ActionLink("Customers", "Index", "Customers", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <p class="text-center">&copy; @DateTime.Now.Year - www.AromaCafe</p>
+    </footer>
+
+    <script src="~/Scripts/bootstrap.js"></script>
+    @RenderSection("scripts", required: false)
+    <script>
+        $("#btnPlus").click(function (e) {
+            e.preventDefault();
+            var cfContainer = $("#itemContainer");
+            $.ajax({
+                url: "/Customers/AddNewItem",
+                type: "Get",
+                success: function (data) {
+                    cfContainer.append(data);
+                }
+
+            })
+        })
+
+        $(document).on("click", "#btnDelete", function
+            (e) {
+            e.preventDefault();
+            $(this).parent().parent().remove();
+        })
+    </script>
+
+
+
+</body>
+</html>
